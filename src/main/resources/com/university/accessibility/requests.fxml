@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.accessibility.controllers.RequestController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ─── TOP NAVBAR ─── -->
+    <top>
+        <HBox styleClass="top-navbar" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="♿" styleClass="nav-brand-icon"/>
+                <Label text="Accessibilité" styleClass="nav-brand"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="nav-pills-box" spacing="2" alignment="CENTER">
+                <Button text="Accueil"   styleClass="nav-pill"        onAction="#navigateToDashboard"/>
+                <Button text="Demandes"  styleClass="nav-pill-active"/>
+                <Button text="Plaintes"  styleClass="nav-pill"        onAction="#navigateToComplaints"/>
+                <Button text="Recherche" styleClass="nav-pill"        onAction="#navigateToSearch"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER">
+                <Button text="AB" styleClass="nav-avatar"/>
+                <Button text="Déconnexion" styleClass="nav-logout-btn" onAction="#handleLogout"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ─── CONTENU PRINCIPAL ─── -->
+    <center>
+        <HBox>
+
+            <!-- ─── Colonne gauche : Formulaire ─── -->
+            <VBox spacing="16" style="-fx-padding:24; -fx-background-color:#F8F7FF;"
+                  prefWidth="320">
+
+                <Label text="Nouvelle demande" styleClass="card-title"/>
+                <Label fx:id="statusMessageLabel" styleClass="success-label"
+                       wrapText="true" managed="false" visible="false"/>
+
+                <!-- Formulaire étudiant -->
+                <VBox fx:id="studentFormBox" spacing="12"
+                      style="-fx-background-color:white; -fx-background-radius:14;
+                             -fx-border-radius:14; -fx-border-color:#EBEBF5;
+                             -fx-border-width:0.5; -fx-padding:16;">
+                    <VBox spacing="5">
+                        <Label text="Type de demande" styleClass="field-label"/>
+                        <ComboBox fx:id="requestTypeCombo"
+                                  promptText="Sélectionnez un type"
+                                  styleClass="combo-light"
+                                  maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Description" styleClass="field-label"/>
+                        <TextArea fx:id="descriptionArea"
+                                  promptText="Décrivez votre demande..."
+                                  prefRowCount="4" wrapText="true"
+                                  styleClass="textarea-light"/>
+                    </VBox>
+                    <Button text="Soumettre la demande"
+                            onAction="#handleSubmitRequest"
+                            styleClass="btn-primary"
+                            maxWidth="Infinity"
+                            prefHeight="40"/>
+                </VBox>
+
+                <!-- Actions étudiant -->
+                <HBox fx:id="studentActionsBox" spacing="8">
+                    <Button text="Annuler la demande" onAction="#handleCancelRequest"
+                            styleClass="btn-danger" maxWidth="Infinity"
+                            HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+            </VBox>
+
+            <!-- ─── Colonne droite : Tableau ─── -->
+            <VBox spacing="16" style="-fx-padding:24; -fx-background-color:white;"
+                  HBox.hgrow="ALWAYS">
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Liste des demandes" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <!-- Actions admin -->
+                    <HBox fx:id="adminActionsBox" spacing="8" alignment="CENTER_RIGHT">
+                        <TextArea fx:id="adminCommentField"
+                                  promptText="Commentaire (obligatoire pour rejet)..."
+                                  prefRowCount="1" wrapText="true"
+                                  styleClass="textarea-light"
+                                  prefWidth="220" prefHeight="36"/>
+                        <Button text="✓ Approuver" onAction="#handleApproveRequest"
+                                styleClass="btn-success"/>
+                        <Button text="✗ Rejeter"   onAction="#handleRejectRequest"
+                                styleClass="btn-danger"/>
+                    </HBox>
+                </HBox>
+
+                <!-- Tableau -->
+                <TableView fx:id="requestsTable" VBox.vgrow="ALWAYS"
+                           styleClass="light-table">
+                    <columns>
+                        <TableColumn fx:id="colId"      text="#"         prefWidth="55"/>
+                        <TableColumn fx:id="colStudent" text="Étudiant"  prefWidth="150"/>
+                        <TableColumn fx:id="colType"    text="Type"      prefWidth="170"/>
+                        <TableColumn fx:id="colStatus"  text="Statut"    prefWidth="120"/>
+                        <TableColumn fx:id="colDate"    text="Date"      prefWidth="130"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucune demande trouvée." styleClass="text-secondary"/>
+                    </placeholder>
+                </TableView>
+
+            </VBox>
+
+            <!-- ─── Panneau détails (droite) ─── -->
+            <VBox styleClass="details-panel" prefWidth="280" spacing="14"
+                  fx:id="detailsBox">
+                <Label text="Détails" styleClass="card-title"/>
+
+                <Label fx:id="detailIdLabel" styleClass="detail-id-label"/>
+
+                <VBox spacing="4">
+                    <Label text="Type" styleClass="field-label"/>
+                    <Label fx:id="detailTypeLabel" styleClass="text-primary"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Statut" styleClass="field-label"/>
+                    <Label fx:id="detailStatusLabel" styleClass="badge-pending"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Date" styleClass="field-label"/>
+                    <Label fx:id="detailDateLabel" styleClass="text-primary"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Étudiant" styleClass="field-label"/>
+                    <Label fx:id="detailStudentLabel" styleClass="text-primary"/>
+                </VBox>
+
+                <Separator styleClass="separator"/>
+
+                <VBox spacing="5">
+                    <Label text="Description" styleClass="field-label"/>
+                    <TextArea fx:id="detailDescriptionArea" editable="false"
+                              prefRowCount="3" wrapText="true"
+                              styleClass="textarea-light"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Commentaire admin" styleClass="field-label"/>
+                    <TextArea fx:id="detailAdminCommentArea" editable="false"
+                              prefRowCount="2" wrapText="true"
+                              styleClass="textarea-light"/>
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

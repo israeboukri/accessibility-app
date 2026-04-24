@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.shape.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.accessibility.controllers.DashboardController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ─── TOP NAVBAR ─── -->
+    <top>
+        <HBox styleClass="top-navbar" spacing="8" alignment="CENTER_LEFT">
+
+            <!-- Brand -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="♿" styleClass="nav-brand-icon"/>
+                <Label text="Accessibilité" styleClass="nav-brand"/>
+            </HBox>
+
+            <!-- Pills de navigation centrées -->
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="nav-pills-box" spacing="2" alignment="CENTER">
+                <Button text="Accueil"    styleClass="nav-pill-active"/>
+                <Button text="Demandes"   styleClass="nav-pill" onAction="#navigateToRequests"/>
+                <Button text="Plaintes"   styleClass="nav-pill" onAction="#navigateToComplaints"/>
+                <Button text="Recherche"  styleClass="nav-pill" onAction="#navigateToSearch"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Avatar + logout -->
+            <HBox spacing="8" alignment="CENTER">
+                <Button fx:id="avatarButton" text="AB" styleClass="nav-avatar"/>
+                <Label fx:id="navUserLabel" text="Admin" styleClass="nav-user-label"/>
+                <Button text="Déconnexion" styleClass="nav-logout-btn" onAction="#handleLogout"/>
+            </HBox>
+
+        </HBox>
+    </top>
+
+    <!-- ─── CONTENU PRINCIPAL ─── -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scroll">
+            <VBox styleClass="main-content" spacing="20">
+
+                <!-- Greeting -->
+                <VBox spacing="4">
+                    <Label fx:id="welcomeLabel" styleClass="page-title"/>
+                    <Label text="Voici l'état du système aujourd'hui"
+                           styleClass="page-subtitle"/>
+                </VBox>
+
+                <!-- KPI Cards -->
+                <HBox spacing="12">
+                    <VBox styleClass="stat-card, stat-card-lavender" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label fx:id="totalRequestsLabel" text="0" styleClass="stat-value, stat-value-lavender"/>
+                        <Label text="Total demandes" styleClass="stat-label, stat-label-lavender"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-mint" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label fx:id="approvedLabel" text="0" styleClass="stat-value, stat-value-mint"/>
+                        <Label text="Approuvées" styleClass="stat-label, stat-label-mint"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-peach" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label fx:id="pendingLabel" text="0" styleClass="stat-value, stat-value-peach"/>
+                        <Label text="En attente" styleClass="stat-label, stat-label-peach"/>
+                    </VBox>
+                    <VBox styleClass="stat-card, stat-card-sky" HBox.hgrow="ALWAYS" spacing="6">
+                        <Label fx:id="totalComplaintsLabel" text="0" styleClass="stat-value, stat-value-sky"/>
+                        <Label text="Plaintes" styleClass="stat-label, stat-label-sky"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Bottom split: recent requests + chart -->
+                <HBox spacing="12">
+
+                    <!-- Demandes récentes -->
+                    <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="12">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label text="Demandes récentes" styleClass="card-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Voir tout →" styleClass="btn-outline"
+                                    onAction="#navigateToRequests"/>
+                        </HBox>
+                        <TableView fx:id="recentRequestsTable" prefHeight="200"
+                                   styleClass="light-table">
+                            <columns>
+                                <TableColumn fx:id="colStudent" text="Étudiant"  prefWidth="150"/>
+                                <TableColumn fx:id="colType"    text="Type"      prefWidth="150"/>
+                                <TableColumn fx:id="colStatus"  text="Statut"    prefWidth="100"/>
+                            </columns>
+                            <placeholder>
+                                <Label text="Aucune demande récente." styleClass="text-secondary"/>
+                            </placeholder>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Distribution par statut -->
+                    <VBox styleClass="card" prefWidth="300" spacing="12">
+                        <Label text="Distribution par statut" styleClass="card-title"/>
+                        <BarChart fx:id="statusBarChart" prefHeight="200"
+                                  animated="true" styleClass="light-chart"
+                                  legendVisible="false">
+                            <xAxis><CategoryAxis/></xAxis>
+                            <yAxis><NumberAxis/></yAxis>
+                        </BarChart>
+
+                        <!-- Taux d'approbation -->
+                        <Separator styleClass="separator"/>
+                        <VBox spacing="3">
+                            <Label text="Taux d'approbation" styleClass="text-secondary"/>
+                            <Label fx:id="approvalRateLabel" text="0%"
+                                   style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#534AB7;"/>
+                        </VBox>
+
+                        <!-- Actions rapides admin -->
+                        <VBox fx:id="adminStatsBox" spacing="8">
+                            <Separator styleClass="separator"/>
+                            <Label text="Actions rapides" styleClass="section-title"/>
+                            <Button text="→  Gérer les demandes"  styleClass="quick-action-btn"
+                                    maxWidth="Infinity" onAction="#navigateToRequests"/>
+                            <Button text="→  Traiter les plaintes" styleClass="quick-action-btn"
+                                    maxWidth="Infinity" onAction="#navigateToComplaints"/>
+                            <Button text="→  Recherche avancée"   styleClass="quick-action-btn"
+                                    maxWidth="Infinity" onAction="#navigateToSearch"/>
+                        </VBox>
+                    </VBox>
+
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

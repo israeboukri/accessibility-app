@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.accessibility.controllers.ComplaintController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ─── TOP NAVBAR ─── -->
+    <top>
+        <HBox styleClass="top-navbar" spacing="8" alignment="CENTER_LEFT">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="♿" styleClass="nav-brand-icon"/>
+                <Label text="Accessibilité" styleClass="nav-brand"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="nav-pills-box" spacing="2" alignment="CENTER">
+                <Button text="Accueil"   styleClass="nav-pill"        onAction="#navigateToDashboard"/>
+                <Button text="Demandes"  styleClass="nav-pill"        onAction="#navigateToRequests"/>
+                <Button text="Plaintes"  styleClass="nav-pill-active"/>
+                <Button text="Recherche" styleClass="nav-pill"        onAction="#navigateToSearch"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER">
+                <Button text="AB" styleClass="nav-avatar"/>
+                <Button text="Déconnexion" styleClass="nav-logout-btn" onAction="#handleLogout"/>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox>
+
+            <!-- ─── Colonne gauche : Formulaire plainte ─── -->
+            <VBox spacing="16" style="-fx-padding:24; -fx-background-color:#F8F7FF;"
+                  prefWidth="320">
+
+                <Label text="Soumettre une plainte" styleClass="card-title"/>
+                <Label fx:id="statusMessageLabel" styleClass="success-label"
+                       wrapText="true" managed="false" visible="false"/>
+
+                <!-- Formulaire étudiant -->
+                <VBox fx:id="studentFormBox" spacing="12"
+                      style="-fx-background-color:white; -fx-background-radius:14;
+                             -fx-border-radius:14; -fx-border-color:#EBEBF5;
+                             -fx-border-width:0.5; -fx-padding:16;">
+                    <VBox spacing="5">
+                        <Label text="Demande concernée" styleClass="field-label"/>
+                        <ComboBox fx:id="requestCombo"
+                                  promptText="Sélectionnez une demande"
+                                  styleClass="combo-light"
+                                  maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Description de la plainte" styleClass="field-label"/>
+                        <TextArea fx:id="complaintDescriptionArea"
+                                  promptText="Décrivez votre plainte en détail..."
+                                  prefRowCount="4" wrapText="true"
+                                  styleClass="textarea-light"/>
+                    </VBox>
+                    <Button text="Soumettre la plainte"
+                            onAction="#handleSubmitComplaint"
+                            styleClass="btn-primary"
+                            maxWidth="Infinity"
+                            prefHeight="40"/>
+                </VBox>
+
+                <!-- Actions admin -->
+                <VBox fx:id="adminActionsBox" spacing="12"
+                      style="-fx-background-color:white; -fx-background-radius:14;
+                             -fx-border-radius:14; -fx-border-color:#EBEBF5;
+                             -fx-border-width:0.5; -fx-padding:16;">
+                    <Label text="Mettre à jour la plainte" styleClass="section-title"/>
+                    <VBox spacing="5">
+                        <Label text="Nouveau statut" styleClass="field-label"/>
+                        <ComboBox fx:id="statusCombo" maxWidth="Infinity"
+                                  styleClass="combo-light"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Réponse administrative" styleClass="field-label"/>
+                        <TextArea fx:id="adminResponseField"
+                                  promptText="Votre réponse..."
+                                  prefRowCount="3" wrapText="true"
+                                  styleClass="textarea-light"/>
+                    </VBox>
+                    <Button text="Enregistrer" onAction="#handleUpdateComplaintStatus"
+                            styleClass="btn-primary" maxWidth="Infinity" prefHeight="38"/>
+                </VBox>
+
+            </VBox>
+
+            <!-- ─── Tableau des plaintes ─── -->
+            <VBox spacing="16" style="-fx-padding:24; -fx-background-color:white;"
+                  HBox.hgrow="ALWAYS">
+                <Label text="Liste des plaintes" styleClass="card-title"/>
+
+                <TableView fx:id="complaintsTable" VBox.vgrow="ALWAYS"
+                           styleClass="light-table">
+                    <columns>
+                        <TableColumn fx:id="colId"        text="#"         prefWidth="55"/>
+                        <TableColumn fx:id="colStudent"   text="Étudiant"  prefWidth="140"/>
+                        <TableColumn fx:id="colRequestId" text="Demande"   prefWidth="100"/>
+                        <TableColumn fx:id="colStatus"    text="Statut"    prefWidth="130"/>
+                        <TableColumn fx:id="colDate"      text="Date"      prefWidth="120"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucune plainte trouvée." styleClass="text-secondary"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ─── Panneau détails ─── -->
+            <VBox styleClass="details-panel" prefWidth="280" spacing="14">
+                <Label text="Détails" styleClass="card-title"/>
+
+                <VBox fx:id="detailsBox" spacing="12" VBox.vgrow="ALWAYS">
+                    <Label fx:id="detailIdLabel" styleClass="detail-id-label"/>
+                    <VBox spacing="4">
+                        <Label text="Demande" styleClass="field-label"/>
+                        <Label fx:id="detailRequestIdLabel" styleClass="text-primary"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Statut" styleClass="field-label"/>
+                        <Label fx:id="detailStatusLabel" styleClass="badge-submitted"/>
+                    </VBox>
+                    <VBox spacing="4">
+                        <Label text="Étudiant" styleClass="field-label"/>
+                        <Label fx:id="detailStudentLabel" styleClass="text-primary"/>
+                    </VBox>
+                    <Separator styleClass="separator"/>
+                    <VBox spacing="5">
+                        <Label text="Description" styleClass="field-label"/>
+                        <TextArea fx:id="detailDescriptionArea" editable="false"
+                                  prefRowCount="3" wrapText="true"
+                                  styleClass="textarea-light"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Réponse admin" styleClass="field-label"/>
+                        <TextArea fx:id="detailAdminResponseArea" editable="false"
+                                  prefRowCount="2" wrapText="true"
+                                  styleClass="textarea-light"/>
+                    </VBox>
+                </VBox>
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

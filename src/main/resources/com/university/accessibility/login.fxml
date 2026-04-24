@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.accessibility.controllers.LoginController"
+            styleClass="login-root"
+            prefWidth="900" prefHeight="580">
+
+    <center>
+        <!-- Carte centrale centrée -->
+        <HBox alignment="CENTER" styleClass="login-root">
+            <HBox styleClass="card"
+                  maxWidth="820" maxHeight="460"
+                  prefWidth="820"
+                  style="-fx-background-radius:20; -fx-border-radius:20; -fx-padding:0; -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.08),24,0,0,4);">
+
+                <!-- ─── Panneau gauche lavande ─── -->
+                <VBox styleClass="login-left-panel"
+                      prefWidth="360" spacing="0"
+                      alignment="TOP_LEFT">
+
+                    <!-- Tag "Université inclusive" -->
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="•" style="-fx-text-fill:#7F77DD; -fx-font-size:16px;"/>
+                        <Label text="Université inclusive" styleClass="login-tag"/>
+                    </HBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <!-- Grande icône cercle -->
+                    <StackPane style="-fx-background-color:#AFA9EC; -fx-background-radius:99;
+                                     -fx-min-width:80; -fx-min-height:80; -fx-max-width:80; -fx-max-height:80;">
+                    <VBox.margin><Insets top="0" right="0" bottom="20" left="0"/></VBox.margin>
+                        <Label text="♿" style="-fx-font-size:36px;"/>
+                    </StackPane>
+
+                    <VBox spacing="6" style="-fx-padding: 20 0 0 0;">
+                        <Label text="Gérez vos demandes d'accessibilité"
+                               styleClass="login-big-title" wrapText="true"/>
+                        <Label text="Plateforme centralisée · Suivi en temps réel"
+                               styleClass="login-subtitle"/>
+                    </VBox>
+                </VBox>
+
+                <!-- ─── Panneau droit blanc ─── -->
+                <VBox styleClass="login-right-panel"
+                      prefWidth="460" spacing="16"
+                      alignment="CENTER_LEFT">
+
+                    <Label text="Bon retour" styleClass="login-form-title"/>
+                    <Label text="Connectez-vous pour accéder à votre espace"
+                           styleClass="login-form-sub"/>
+
+                    <!-- Champ identifiant -->
+                    <VBox spacing="6">
+                        <Label text="IDENTIFIANT" styleClass="field-label"
+                               style="-fx-font-size:10px; -fx-letter-spacing:1;"/>
+                        <TextField fx:id="usernameField"
+                                   promptText="Entrez votre identifiant"
+                                   styleClass="text-field-light"/>
+                    </VBox>
+
+                    <!-- Champ mot de passe -->
+                    <VBox spacing="6">
+                        <Label text="MOT DE PASSE" styleClass="field-label"
+                               style="-fx-font-size:10px; -fx-letter-spacing:1;"/>
+                        <PasswordField fx:id="passwordField"
+                                       promptText="Entrez votre mot de passe"
+                                       styleClass="text-field-light"/>
+                    </VBox>
+
+                    <!-- Message erreur -->
+                    <Label fx:id="errorLabel" styleClass="error-label"
+                           wrapText="true" managed="false" visible="false"/>
+
+                    <!-- Bouton connexion -->
+                    <Button text="Se connecter →"
+                            onAction="#handleLogin"
+                            styleClass="btn-primary"
+                            maxWidth="Infinity"
+                            prefHeight="42"/>
+                </VBox>
+
+            </HBox>
+        </HBox>
+    </center>
+
+</BorderPane>

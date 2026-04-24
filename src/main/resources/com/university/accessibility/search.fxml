@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.university.accessibility.controllers.SearchController"
+            styleClass="root-pane"
+            prefWidth="1100" prefHeight="700">
+
+    <!-- ─── TOP NAVBAR avec barre de recherche intégrée ─── -->
+    <top>
+        <HBox styleClass="top-navbar" spacing="12" alignment="CENTER_LEFT">
+
+            <!-- Brand -->
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="♿" styleClass="nav-brand-icon"/>
+                <Label text="Accessibilité" styleClass="nav-brand"/>
+            </HBox>
+
+            <!-- Barre de recherche au centre du navbar -->
+            <HBox style="-fx-background-color:#F5F3FF; -fx-background-radius:99;
+                         -fx-border-color:#E5E7EB; -fx-border-radius:99; -fx-border-width:0.5;
+                         -fx-padding: 0 16 0 16;"
+                  prefWidth="280" prefHeight="34" alignment="CENTER_LEFT" spacing="8">
+                <Label text="○" style="-fx-text-fill:#9CA3AF; -fx-font-size:13px;"/>
+                <TextField fx:id="studentNameField"
+                           promptText="Rechercher un étudiant, une demande..."
+                           style="-fx-background-color:transparent; -fx-border-color:transparent;
+                                  -fx-text-fill:#374151; -fx-font-size:12px; -fx-padding:0;"
+                           HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <!-- Nav pills -->
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="nav-pills-box" spacing="2" alignment="CENTER">
+                <Button text="Accueil"   styleClass="nav-pill"        onAction="#navigateToDashboard"/>
+                <Button text="Demandes"  styleClass="nav-pill"        onAction="#navigateToRequests"/>
+                <Button text="Plaintes"  styleClass="nav-pill"        onAction="#navigateToComplaints"/>
+                <Button text="Recherche" styleClass="nav-pill-active"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="8" alignment="CENTER">
+                <Button text="AB" styleClass="nav-avatar"/>
+                <Button text="Déconnexion" styleClass="nav-logout-btn" onAction="#handleLogout"/>
+            </HBox>
+
+        </HBox>
+    </top>
+
+    <!-- ─── CONTENU ─── -->
+    <center>
+        <VBox spacing="0" style="-fx-background-color:#FFFFFF;">
+
+            <!-- ─── Barre de filtres chips ─── -->
+            <HBox spacing="8" alignment="CENTER_LEFT"
+                  style="-fx-padding:14 24 14 24; -fx-background-color:#FFFFFF;
+                         -fx-border-color:transparent transparent #F3F4F6 transparent;
+                         -fx-border-width:0 0 0.5 0;">
+
+                <Label text="Filtrer :" styleClass="text-secondary"/>
+
+                <!-- Filtre statut -->
+                <ComboBox fx:id="statusFilterCombo"
+                          styleClass="combo-light"
+                          prefWidth="130"/>
+
+                <!-- Filtre type -->
+                <ComboBox fx:id="typeFilterCombo"
+                          styleClass="combo-light"
+                          prefWidth="150"/>
+
+                <!-- Dates -->
+                <DatePicker fx:id="dateFromPicker"
+                            promptText="Du"
+                            styleClass="date-picker-light"
+                            prefWidth="130"/>
+                <DatePicker fx:id="dateToPicker"
+                            promptText="Au"
+                            styleClass="date-picker-light"
+                            prefWidth="130"/>
+
+                <!-- Boutons -->
+                <Button text="Rechercher" onAction="#handleSearch"
+                        styleClass="btn-primary" prefHeight="34"/>
+                <Button text="Réinitialiser" onAction="#handleResetFilters"
+                        styleClass="btn-secondary" prefHeight="34"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Compteur + export -->
+                <Label fx:id="resultsCountLabel" text="0 résultat(s)"
+                       styleClass="text-secondary"/>
+                <Button text="↓ Exporter CSV" onAction="#handleExportCsv"
+                        styleClass="chip-btn-active"/>
+
+            </HBox>
+
+            <!-- Message statut -->
+            <Label fx:id="statusMessageLabel" styleClass="success-label"
+                   wrapText="true" managed="false" visible="false"
+                   style="-fx-margin: 0 24 0 24;"/>
+
+            <!-- ─── Tableau des résultats ─── -->
+            <VBox VBox.vgrow="ALWAYS" style="-fx-padding:16 24 24 24;" spacing="0">
+                <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS"
+                           styleClass="light-table">
+                    <columns>
+                        <TableColumn fx:id="colId"      text="#"         prefWidth="55"/>
+                        <TableColumn fx:id="colStudent" text="Étudiant"  prefWidth="180"/>
+                        <TableColumn fx:id="colType"    text="Type"      prefWidth="180"/>
+                        <TableColumn fx:id="colStatus"  text="Statut"    prefWidth="120"/>
+                        <TableColumn fx:id="colDate"    text="Date"      prefWidth="130"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="Aucun résultat. Utilisez les filtres ci-dessus."
+                               styleClass="text-secondary"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
